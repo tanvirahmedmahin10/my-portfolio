@@ -9,7 +9,7 @@ const education = [
     degree: "Bachelor of Science in Computer Science and Engineering",
     period: "2022–2026",
     institution: "Mymensingh Engineering College, Bangladesh",
-    status: "Final result pending",
+    status: "3.34",
   },
 ];
 
