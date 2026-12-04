@@ -1,11 +1,48 @@
+"use client";
 
-import { ExternalLink} from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaGithub } from "react-icons/fa";
-
+import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
 
 const projects = [
+  {
+    title: "MentorLagbe",
+    category: "Tuition & Mentorship Platform",
+    description:
+      "A full-stack tuition and mentorship platform connecting students with tutors across Bangladesh, featuring role-based dashboards, batch applications, and Stripe Pro subscriptions.",
+    image: "/asset/MentorLagbe.png",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "MongoDB",
+      "Better Auth",
+      "Stripe",
+      "Shadcn UI",
+    ],
+    liveLink: "https://mentorlagbefrontend-pied.vercel.app",
+    githubLink: "https://github.com/tanvirahmedmahin10/mentorlagbe_frontend",
+  },
+  {
+    title: "BookNook",
+    category: "Library Management App",
+    description:
+      "A full-stack library management web application where users can explore books, manage personal collections, and borrow or return books with seamless authentication.",
+    image: "/asset/BookNook.png",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "MongoDB",
+      "Better Auth",
+      "Shadcn UI",
+    ],
+    liveLink: "https://booknook-frontend-seven.vercel.app",
+    githubLink: "https://github.com/tanvirahmedmahin10/booknook_frontend",
+  },
   {
     title: "FitLog",
     category: "Fitness Web App",
@@ -17,29 +54,11 @@ const projects = [
       "TypeScript",
       "Tailwind CSS",
       "React",
-      "JavaScript"
+      "JavaScript",
     ],
     liveLink: "https://fitlog-mahin.vercel.app",
-    githubLink:
-      "https://github.com/tanvirahmedmahin10/FitLog",
+    githubLink: "https://github.com/tanvirahmedmahin10/FitLog",
   },
-  
-{
-  title: "My Portfolio",
-  category: "Personal Portfolio Website",
-  description:
-    "A personal portfolio website showcasing my skills, projects, and experience as a web developer, with links to my work and contact information.",
-  image: "/asset/Profile.png",
-  technologies: [
-    "Next.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "React",
-    "JavaScript"
-  ],
-  liveLink: "https://my-portfolio-three-tau-9m11t2s5o7.vercel.app",
-  githubLink: "https://github.com/tanvirahmedmahin10/my-portfolio",
-},
   {
     title: "BazarDor",
     category: "Market Price App",
@@ -52,29 +71,13 @@ const projects = [
       "Tailwind CSS",
       "API Integration",
       "Better Auth",
-      "JavaScript"
+      "JavaScript",
     ],
     liveLink: "https://bazardor-uwv1.vercel.app",
     githubLink:
-      "https://github.com/tanvirahmedmahin10/full-project-with-auth",
+      "https://github.com/tanvirahmedmahin10/BazarDor",
   },
-  {
-  title: "Bangla News",
-  category: "News Web App",
-  description:
-    "A news web application that allows users to browse the latest news and explore articles across different categories through a clean and responsive interface.",
-  image: "/asset/BanglaNews.png",
-  technologies: [
-    "Next.js",
-    "React",
-    "Tailwind CSS",
-    "API Integration",
-      "Better Auth",
-      "JavaScript"
-  ],
-  liveLink: "https://banlanews.vercel.app",
-  githubLink: "https://github.com/tanvirahmedmahin10/full-project-with-auth",
-},
+
 ];
 
 const Projects = () => {
@@ -84,99 +87,112 @@ const Projects = () => {
       className="bg-[#090b0e] px-4 py-16 text-white sm:px-7 sm:py-20"
     >
       <div className="mx-auto max-w-6xl">
-        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-orange-500 sm:text-sm">
-          My Projects
-        </p>
+        <Reveal>
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-orange-500 sm:text-sm">
+            My Projects
+          </p>
 
-        <h2 className="mb-3 text-2xl font-bold sm:text-3xl md:text-4xl">
-          Things I&apos;ve Built
-        </h2>
+          <h2 className="mb-3 text-2xl font-bold sm:text-3xl md:text-4xl">
+            Things I&apos;ve Built
+          </h2>
 
-        <p className="mb-10 max-w-2xl text-sm leading-7 text-gray-400">
-          A selection of projects where I turn ideas
-          into functional, responsive web experiences.
-        </p>
+          <p className="mb-10 max-w-2xl text-sm leading-7 text-gray-400">
+            A selection of projects where I turn ideas into functional,
+            responsive web experiences.
+          </p>
+        </Reveal>
 
-        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2">
+        <StaggerGrid
+          staggerDelay={0.1}
+          className="grid gap-6 sm:grid-cols-1 md:grid-cols-2"
+        >
           {projects.map((project) => (
-            <div
-              key={project.title}
-              className="group overflow-hidden rounded-xl border border-gray-800 bg-[#11151b] transition duration-300 hover:-translate-y-1 hover:border-orange-500/50"
-            >
-              
-              <div className="relative aspect-video overflow-hidden bg-gray-900">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} project screenshot`}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-              </div>
-
-              <div className="p-4 sm:p-6">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                  <h3 className="text-lg font-bold sm:text-xl">
-                    {project.title}
-                  </h3>
-
-                  <span className="rounded-md bg-orange-500/10 px-2.5 py-1 text-xs text-orange-400">
-                    {project.category}
-                  </span>
+            <StaggerItem key={project.title} className="flex">
+              <motion.article
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-gray-800 bg-[#11151b] transition-colors duration-300 hover:border-orange-500/50 hover:shadow-[0_12px_36px_-12px_rgba(255,138,0,0.18)]"
+              >
+                <div className="relative aspect-video overflow-hidden bg-gray-900">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} project screenshot`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11151b]/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
 
-                <p className="mb-5 break-words text-sm leading-7 text-gray-400">
-                  {project.description}
-                </p>
+                <div className="flex flex-1 flex-col p-4 sm:p-6">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                    <h3 className="text-lg font-bold transition-colors duration-200 group-hover:text-orange-400 sm:text-xl">
+                      {project.title}
+                    </h3>
 
-                
-                <div className="mb-6 flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-md bg-gray-800 px-2.5 py-1.5 text-xs text-gray-300"
-                    >
-                      {technology}
+                    <span className="rounded-md bg-orange-500/10 px-2.5 py-1 text-xs text-orange-400">
+                      {project.category}
                     </span>
-                  ))}
-                </div>
+                  </div>
 
-             
-                <div className="flex flex-wrap gap-3">
-                  {project.liveLink !== "#" && (
-                    <a
-                      href={project.liveLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md bg-orange-500 px-4 py-2.5 text-sm font-medium text-black transition hover:bg-orange-400"
+                  <p className="mb-5 break-words text-sm leading-7 text-gray-400">
+                    {project.description}
+                  </p>
+
+                  <div className="mb-6 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-md bg-gray-800 px-2.5 py-1.5 text-xs text-gray-300 transition-colors duration-200 group-hover:bg-gray-800/90 group-hover:text-white"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto flex flex-wrap items-center gap-3">
+                    {project.liveLink !== "#" && (
+                      <motion.a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-orange-400"
+                      >
+                        Live Demo
+                        <ExternalLink size={16} />
+                      </motion.a>
+                    )}
+
+                    <motion.div
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
                     >
-                      Live Demo
-                      <ExternalLink size={16} />
-                    </a>
-                  )}
-
-                  <Link
-
-              href={project.githubLink}
-
-              className="px-4 py-2.5 bg-[#161821] border border-slate-700 text-white font-medium rounded-lg hover:bg-slate-800/80 transition duration-200 text-sm sm:px-6 sm:py-3 sm:text-base">
-
-              <div className="flex items-center gap-2">
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-orange-500/10 text-orange-500">
-              <FaGithub size={22} />
-            </div>
-                    GitHub
-                    </div>
-
-            </Link>
+                      <Link
+                        href={project.githubLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-[#161821] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:border-orange-500/40 hover:bg-slate-800/80"
+                      >
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-orange-500/10 text-orange-500">
+                          <FaGithub size={16} />
+                        </span>
+                        GitHub
+                      </Link>
+                    </motion.div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              </motion.article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
-        <p className="mt-8 text-center text-sm text-gray-500">
-          More projects coming soon.
-        </p>
+        <Reveal delay={0.15}>
+          <p className="mt-8 text-center text-sm text-gray-500">
+            More projects coming soon.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

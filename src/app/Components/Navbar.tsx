@@ -1,5 +1,6 @@
 'use client';
 
+import { AnimatePresence, motion } from 'motion/react';
 import Link from 'next/link';
 import React, { useEffect, useRef, useState } from 'react';
 
@@ -19,7 +20,6 @@ const Navbar = () => {
   const panelRef = useRef<HTMLDivElement>(null);
 
   const closeMenu = () => {
-    
     document.body.style.overflow = '';
     document.body.style.paddingRight = '';
     setOpen(false);
@@ -140,16 +140,23 @@ const Navbar = () => {
     const isActive = active === href;
 
     return (
-      <li key={href}>
+      <li key={href} className="relative">
         <a
           href={href}
           aria-current={isActive ? 'page' : undefined}
-          className={`block cursor-pointer rounded-lg px-2 py-2 text-sm transition-colors duration-200 xl:px-3 xl:text-base ${
+          className={`relative z-10 block cursor-pointer rounded-lg px-2.5 py-2 text-sm transition-colors duration-200 xl:px-3.5 xl:text-base ${
             isActive
-              ? 'bg-[#ff8a00]/15 font-semibold text-[#ff8a00]'
-              : 'text-white/80 hover:bg-white/5 hover:text-white'
+              ? 'font-semibold text-[#ff8a00]'
+              : 'text-white/80 hover:text-white'
           }`}
         >
+          {isActive && (
+            <motion.span
+              layoutId="navbar-active-pill"
+              transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+              className="absolute inset-0 -z-10 rounded-lg bg-[#ff8a00]/15 ring-1 ring-[#ff8a00]/25"
+            />
+          )}
           {label}
         </a>
       </li>
@@ -157,9 +164,14 @@ const Navbar = () => {
   });
 
   return (
-    <div className="sticky top-0 z-50 w-full rounded-md bg-[#171B21] shadow-sm lg:mb-10">
+    <motion.div
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="sticky top-0 z-50 w-full rounded-md border-b border-white/5 bg-[#171B21]/90 shadow-sm backdrop-blur-md lg:mb-10"
+    >
       <nav className="container relative z-50 mx-auto flex items-center justify-between gap-2 p-2 sm:px-4">
-        <div className="flex min-w-0 my-2 items-center gap-1 sm:gap-2">
+        <div className="my-2 flex min-w-0 items-center gap-1 sm:gap-2">
           <button
             ref={toggleRef}
             type="button"
@@ -205,7 +217,7 @@ const Navbar = () => {
           </button>
 
           <Link href="/" className="min-w-0">
-            <h2 className="truncate text-base font-semibold text-white sm:text-xl">
+            <h2 className="truncate text-base font-semibold text-white transition-colors duration-200 hover:text-[#ff8a00] sm:text-xl">
               Tanvir Ahmed Mahin
             </h2>
           </Link>
@@ -216,59 +228,81 @@ const Navbar = () => {
         </ul>
 
         <div className="hidden shrink-0 lg:block">
-          <a
+          <motion.a
             href="#home"
-            className="whitespace-nowrap rounded-lg bg-[#ff8a00] px-4 py-2.5 text-sm font-semibold text-black shadow-lg transition duration-200 hover:bg-[#ff9f24] xl:px-6 xl:py-3 xl:text-base"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className="inline-block whitespace-nowrap rounded-lg bg-[#ff8a00] px-4 py-2.5 text-sm font-semibold text-black shadow-lg transition-colors duration-200 hover:bg-[#ff9f24] xl:px-6 xl:py-3 xl:text-base"
           >
             Resume
-          </a>
+          </motion.a>
         </div>
       </nav>
 
-      {open && (
-        <div
-          id="mobile-menu"
-          ref={panelRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation"
-          className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-[#0b0d11] px-5 pb-8 pt-20 sm:px-8 lg:hidden"
-        >
-          <ul className="mx-auto flex w-full max-w-md flex-col gap-2">
-            {links.map(({ href, label }) => {
-              const isActive = active === href;
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-[#0b0d11]/95 px-5 pb-8 pt-20 backdrop-blur-lg sm:px-8 lg:hidden"
+          >
+            <ul className="mx-auto flex w-full max-w-md flex-col gap-2">
+              {links.map(({ href, label }, index) => {
+                const isActive = active === href;
 
-              return (
-                <li key={href}>
-                  <a
-                    href={href}
-                    onClick={closeMenu}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`block rounded-xl border px-5 py-4 text-lg font-medium transition-colors duration-200 ${
-                      isActive
-                        ? 'border-[#ff8a00]/40 bg-[#ff8a00]/10 text-[#ff8a00]'
-                        : 'border-gray-800 bg-[#11151b] text-white/85 hover:border-gray-700 hover:text-white'
-                    }`}
+                return (
+                  <motion.li
+                    key={href}
+                    initial={{ opacity: 0, x: -14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      delay: index * 0.045,
+                      duration: 0.25,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   >
-                    {label}
-                  </a>
-                </li>
-              );
-            })}
+                    <a
+                      href={href}
+                      onClick={closeMenu}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`block rounded-xl border px-5 py-4 text-lg font-medium transition-colors duration-200 ${
+                        isActive
+                          ? 'border-[#ff8a00]/40 bg-[#ff8a00]/10 text-[#ff8a00]'
+                          : 'border-gray-800 bg-[#11151b] text-white/85 hover:border-gray-700 hover:text-white'
+                      }`}
+                    >
+                      {label}
+                    </a>
+                  </motion.li>
+                );
+              })}
 
-            <li className="mt-4">
-              <a
-                href="#home"
-                onClick={closeMenu}
-                className="block rounded-xl bg-[#ff8a00] px-5 py-4 text-center text-lg font-semibold text-black transition-colors duration-200 hover:bg-[#ff9f24]"
+              <motion.li
+                className="mt-4"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.28, duration: 0.25 }}
               >
-                Resume
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
-    </div>
+                <a
+                  href="#home"
+                  onClick={closeMenu}
+                  className="block rounded-xl bg-[#ff8a00] px-5 py-4 text-center text-lg font-semibold text-black transition-colors duration-200 hover:bg-[#ff9f24]"
+                >
+                  Resume
+                </a>
+              </motion.li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 };
 
