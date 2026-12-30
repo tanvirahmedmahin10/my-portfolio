@@ -8,7 +8,7 @@ const links = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Project' },
+  { href: '#projects', label: 'Projects' },
   { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -179,7 +179,7 @@ const Navbar = () => {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="btn btn-ghost btn-sm shrink-0 lg:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-white hover:bg-white/10 lg:hidden"
           >
             {open ? (
               <svg

@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "My Portfolio",
-  description: "This is My Portfolio",
+  title: "Tanvir Ahmed Mahin | Full-Stack Web Developer",
+  description:
+    "Explore Tanvir Ahmed Mahin’s full-stack projects, including CaterPro and DocIntel AI, built with Next.js, TypeScript and Node.js.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

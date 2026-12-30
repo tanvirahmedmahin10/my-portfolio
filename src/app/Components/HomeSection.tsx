@@ -101,10 +101,9 @@ const HomeSection = () => {
               variants={heroItem}
               className="mx-auto max-w-xl text-sm font-light leading-relaxed text-[#94a3b8] sm:text-base md:text-lg lg:mx-0"
             >
-              I build responsive, high-performance web applications and am
-              actively expanding my capabilities in robust backend development.
-              I&apos;m passionate about bridging the gap between visually rich
-              user interfaces and scalable, efficient backend systems.
+              I build web apps with Next.js, TypeScript and Node.js. My
+              recent work includes a catering marketplace and a tool that
+              checks invoices against spreadsheets.
             </motion.p>
 
             <motion.div

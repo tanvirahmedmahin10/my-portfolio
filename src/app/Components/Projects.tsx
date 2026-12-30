@@ -9,75 +9,47 @@ import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
 
 const projects = [
   {
-    title: "MentorLagbe",
-    category: "Tuition & Mentorship Platform",
+    title: "CaterPro",
+    category: "Event catering",
     description:
-      "A full-stack tuition and mentorship platform connecting students with tutors across Bangladesh, featuring role-based dashboards, batch applications, and Stripe Pro subscriptions.",
+      "Customers compare menus, book a caterer and pay after the event. Caterers manage bookings, update event progress and track outstanding payments.",
+    image: "/asset/CaterPro.jpg",
+    technologies: ["Next.js", "Express", "MongoDB", "SSLCommerz", "Gemini"],
+    liveLink: "https://cater-pro-frontend.vercel.app",
+    githubLink: "https://github.com/tanvirahmedmahin10/caterPro_frontend",
+  },
+  {
+    title: "DocIntel AI",
+    category: "Invoice verification",
+    description:
+      "DocIntel extracts invoice details from scans and PDFs, checks totals against spreadsheets and flags discrepancies for manual review.",
+    image: "/asset/DocIntel.jpg",
+    technologies: ["Next.js", "Express", "MongoDB", "Tesseract.js", "BullMQ"],
+    liveLink: "https://ai-powered-document-intelligence-sy-ruby.vercel.app",
+    demoLabel: "Sign in to demo",
+    githubLink:
+      "https://github.com/tanvirahmedmahin10/AI-Powered-Document-Intelligence-System",
+  },
+  {
+    title: "MentorLagbe",
+    category: "Tutoring",
+    description:
+      "Students in Bangladesh can find tutors and apply for group classes. Tutors manage applications through their dashboard and can subscribe to Pro through Stripe.",
     image: "/asset/MentorLagbe.png",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "MongoDB",
-      "Better Auth",
-      "Stripe",
-      "Shadcn UI",
-    ],
+    technologies: ["Next.js", "TypeScript", "MongoDB", "Better Auth", "Stripe"],
     liveLink: "https://mentorlagbefrontend-pied.vercel.app",
     githubLink: "https://github.com/tanvirahmedmahin10/mentorlagbe_frontend",
   },
   {
     title: "BookNook",
-    category: "Library Management App",
+    category: "Library management",
     description:
-      "A full-stack library management web application where users can explore books, manage personal collections, and borrow or return books with seamless authentication.",
+      "Readers can browse the catalog, build a personal collection and keep track of the books they borrow and return.",
     image: "/asset/BookNook.png",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "MongoDB",
-      "Better Auth",
-      "Shadcn UI",
-    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Better Auth"],
     liveLink: "https://booknook-frontend-seven.vercel.app",
     githubLink: "https://github.com/tanvirahmedmahin10/booknook_frontend",
   },
-  {
-    title: "FitLog",
-    category: "Fitness Web App",
-    description:
-      "A fitness workout app where users can explore exercises, save workouts, and manage their daily workout plans.",
-    image: "/asset/FitLog.png",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "React",
-      "JavaScript",
-    ],
-    liveLink: "https://fitlog-mahin.vercel.app",
-    githubLink: "https://github.com/tanvirahmedmahin10/FitLog",
-  },
-  {
-    title: "BazarDor",
-    category: "Market Price App",
-    description:
-      "A Bangla-language web application for browsing market prices of everyday essentials with filtering and sorting features.",
-    image: "/asset/BazarDorFinal.png",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "API Integration",
-      "Better Auth",
-      "JavaScript",
-    ],
-    liveLink: "https://bazardor-uwv1.vercel.app",
-    githubLink:
-      "https://github.com/tanvirahmedmahin10/BazarDor",
-  },
-
 ];
 
 const Projects = () => {
@@ -89,17 +61,12 @@ const Projects = () => {
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="mb-2 text-xs font-bold uppercase tracking-widest text-orange-500 sm:text-sm">
-            My Projects
+            Selected work
           </p>
 
-          <h2 className="mb-3 text-2xl font-bold sm:text-3xl md:text-4xl">
-            Things I&apos;ve Built
+          <h2 className="mb-10 text-2xl font-bold sm:text-3xl md:text-4xl">
+            Full-stack projects
           </h2>
-
-          <p className="mb-10 max-w-2xl text-sm leading-7 text-gray-400">
-            A selection of projects where I turn ideas into functional,
-            responsive web experiences.
-          </p>
         </Reveal>
 
         <StaggerGrid
@@ -151,8 +118,9 @@ const Projects = () => {
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-center gap-3">
-                    {project.liveLink !== "#" && (
+                    {project.liveLink && (
                       <motion.a
+                        aria-label={`${project.title} — ${project.demoLabel ?? "Live demo"}`}
                         href={project.liveLink}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -160,7 +128,7 @@ const Projects = () => {
                         whileTap={{ scale: 0.97 }}
                         className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-orange-400"
                       >
-                        Live Demo
+                        {project.demoLabel ?? "Live demo"}
                         <ExternalLink size={16} />
                       </motion.a>
                     )}
@@ -171,6 +139,7 @@ const Projects = () => {
                     >
                       <Link
                         href={project.githubLink}
+                        aria-label={`${project.title} on GitHub`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-[#161821] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:border-orange-500/40 hover:bg-slate-800/80"
@@ -189,9 +158,14 @@ const Projects = () => {
         </StaggerGrid>
 
         <Reveal delay={0.15}>
-          <p className="mt-8 text-center text-sm text-gray-500">
-            More projects coming soon.
-          </p>
+          <a
+            href="https://github.com/tanvirahmedmahin10?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto mt-8 flex w-fit items-center gap-2 py-3 text-sm text-gray-300 hover:text-orange-400"
+          >
+            More projects on GitHub <ExternalLink size={16} />
+          </a>
         </Reveal>
       </div>
     </section>

@@ -11,7 +11,7 @@ export default function About() {
             About me
           </p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
-            Building things to learn them
+            How I work
           </h2>
         </Reveal>
 
@@ -25,38 +25,19 @@ export default function About() {
               <span className="font-semibold text-white">
                 Tanvir Ahmed Mahin
               </span>
-              , a Computer Science and Engineering graduate from Bangladesh with
-              a growing passion for web development.
+              , a full-stack developer and Computer Science and Engineering
+              graduate from Bangladesh. I like working on both sides of a
+              feature, from the first screen a user sees to the data checks
+              behind it.
             </p>
           </StaggerItem>
 
           <StaggerItem>
             <p>
-              Over the past few months, I&apos;ve been focusing on learning and
-              building projects in frontend development. I&apos;ve worked with
-              technologies such as HTML, CSS, JavaScript, React, Next.js, and
-              Tailwind CSS, and I&apos;ve also explored concepts like user
-              authentication, login/logout systems, API integration, and
-              responsive web design.
-            </p>
-          </StaggerItem>
-
-          <StaggerItem>
-            <p>
-              I enjoy learning by building things. Whenever I come across
-              something I don&apos;t understand, I try to learn it, practice it,
-              and apply it to a project. This hands-on approach has helped me
-              improve my problem-solving skills and become more comfortable with
-              web development.
-            </p>
-          </StaggerItem>
-
-          <StaggerItem>
-            <p>
-              I&apos;m currently expanding my knowledge into backend development
-              with the goal of becoming a full-stack web developer. I&apos;m
-              always looking for opportunities to learn new technologies, work
-              on meaningful projects, and grow as a developer.
+              For CaterPro, I built a booking flow where customers pay only
+              after the event. The dashboard shows when payment is due, and
+              the Express API checks the booking status and verifies the
+              transaction before marking it paid.
             </p>
           </StaggerItem>
 

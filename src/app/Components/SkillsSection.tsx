@@ -26,9 +26,9 @@ const skills = [
   },
   {
     title: "Backend & APIs",
-    description: "Exploring server-side development and data integration.",
+    description: "Building APIs for bookings, payments and document processing.",
     icon: Database,
-    technologies: ["REST APIs", "Authentication", "MongoDB"],
+    technologies: ["Node.js", "Express", "MongoDB", "Better Auth", "Redis"],
   },
   {
     title: "Tools & Workflow",
@@ -55,8 +55,7 @@ const Skills = () => {
           </h2>
 
           <p className="mb-10 max-w-2xl text-sm leading-7 text-gray-400">
-            Tools and technologies I use to build responsive, modern web
-            applications and continue growing as a developer.
+            I use TypeScript across the frontend and backend of my web apps.
           </p>
         </Reveal>
 
